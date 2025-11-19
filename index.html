@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="var(--color-primary)"/>
+                        <path d="M8 20L12 12L16 14L24 8" stroke="var(--color-bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>TradeHub</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-page="dashboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-page="markets">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="2" x2="12" y2="22"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                    <span>Mercati</span>
+                </button>
+                <button class="nav-item" data-page="portfolio">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                    </svg>
+                    <span>Portfolio</span>
+                </button>
+                <button class="nav-item" data-page="orders">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                    <span>Ordini</span>
+                </button>
+                <button class="nav-item" data-page="profile">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Profilo</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-theme-toggle" id="themeToggle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="balance-widget">
+                        <div class="balance-label">Saldo Totale</div>
+                        <div class="balance-amount" id="totalBalance">$50,000.00</div>
+                    </div>
+                    <div class="user-info">
+                        <img src="assets/avatar.svg" alt="Avatar" class="avatar">
+                        <div>
+                            <div class="user-name">Marco Rossi</div>
+                            <div class="user-status">Online</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Pages Container -->
+            <div class="pages-container">
+                <!-- Dashboard Page -->
+                <div class="page active" id="dashboard-page">
+                    <div class="dashboard-grid">
+                        <!-- Stats Cards -->
+                        <div class="stats-section">
+                            <div class="stat-card">
+                                <div class="stat-label">Portafoglio Oggi</div>
+                                <div class="stat-value">+$2,345.50</div>
+                                <div class="stat-change positive">+4.69%</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Posizioni Aperte</div>
+                                <div class="stat-value">8</div>
+                                <div class="stat-change">Attive</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Return YTD</div>
+                                <div class="stat-value">+18.5%</div>
+                                <div class="stat-change positive">Eccellente</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Potere d'Acquisto</div>
+                                <div class="stat-value">$125,000</div>
+                                <div class="stat-change">Disponibile</div>
+                            </div>
+                        </div>
+
+                        <!-- Chart Section -->
+                        <div class="chart-section">
+                            <div class="section-header">
+                                <h2>Andamento Portafoglio</h2>
+                                <div class="time-buttons">
+                                    <button class="time-btn active" data-period="1D">1G</button>
+                                    <button class="time-btn" data-period="1W">1S</button>
+                                    <button class="time-btn" data-period="1M">1M</button>
+                                    <button class="time-btn" data-period="3M">3M</button>
+                                    <button class="time-btn" data-period="1Y">1A</button>
+                                </div>
+                            </div>
+                            <canvas id="portfolioChart"></canvas>
+                        </div>
+
+                        <!-- Top Holdings -->
+                        <div class="holdings-section">
+                            <h2>Principali Posizioni</h2>
+                            <div class="holdings-list">
+                                <div class="holding-item">
+                                    <div class="holding-info">
+                                        <div class="holding-symbol">AAPL</div>
+                                        <div class="holding-details">
+                                            <div class="holding-name">Apple Inc.</div>
+                                            <div class="holding-qty">100 azioni</div>
+                                        </div>
+                                    </div>
+                                    <div class="holding-value">
+                                        <div class="value-amount">$18,500</div>
+                                        <div class="value-change positive">+5.2%</div>
+                                    </div>
+                                </div>
+                                <div class="holding-item">
+                                    <div class="holding-info">
+                                        <div class="holding-symbol">MSFT</div>
+                                        <div class="holding-details">
+                                            <div class="holding-name">Microsoft Corp.</div>
+                                            <div class="holding-qty">75 azioni</div>
+                                        </div>
+                                    </div>
+                                    <div class="holding-value">
+                                        <div class="value-amount">$15,200</div>
+                                        <div class="value-change positive">+3.1%</div>
+                                    </div>
+                                </div>
+                                <div class="holding-item">
+                                    <div class="holding-info">
+                                        <div class="holding-symbol">GOOGL</div>
+                                        <div class="holding-details">
+                                            <div class="holding-name">Alphabet Inc.</div>
+                                            <div class="holding-qty">50 azioni</div>
+                                        </div>
+                                    </div>
+                                    <div class="holding-value">
+                                        <div class="value-amount">$12,100</div>
+                                        <div class="value-change negative">-1.8%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Markets Page -->
+                <div class="page" id="markets-page">
+                    <div class="markets-container">
+                        <div class="section-header">
+                            <div class="search-box">
+                                <input type="text" placeholder="Cerca simboli..." id="marketSearch">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.35-4.35"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="markets-list" id="marketsList">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Page -->
+                <div class="page" id="portfolio-page">
+                    <div class="portfolio-container">
+                        <div class="portfolio-summary">
+                            <div class="summary-card">
+                                <h3>Valore Totale</h3>
+                                <div class="summary-value">$50,000.00</div>
+                            </div>
+                            <div class="summary-card">
+                                <h3>Guadagno/Perdita</h3>
+                                <div class="summary-value positive">+$4,250.00</div>
+                            </div>
+                            <div class="summary-card">
+                                <h3>ROI Totale</h3>
+                                <div class="summary-value positive">+8.5%</div>
+                            </div>
+                        </div>
+                        <div class="positions-section">
+                            <h2>Posizioni Aperte</h2>
+                            <div id="positionsList">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Page -->
+                <div class="page" id="orders-page">
+                    <div class="orders-container">
+                        <div class="section-header">
+                            <h2>Crea Ordine</h2>
+                        </div>
+                        <div class="order-form-section">
+                            <form id="orderForm" class="order-form">
+                                <div class="form-group">
+                                    <label>Simbolo</label>
+                                    <input type="text" id="orderSymbol" placeholder="es. AAPL" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Tipo</label>
+                                        <select id="orderType" required>
+                                            <option value="buy">Acquista</option>
+                                            <option value="sell">Vendi</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Quantità</label>
+                                        <input type="number" id="orderQty" placeholder="es. 100" min="1" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Prezzo</label>
+                                        <input type="number" id="orderPrice" placeholder="es. 150.50" step="0.01" min="0" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Stop Loss</label>
+                                        <input type="number" id="orderStopLoss" placeholder="Opzionale" step="0.01" min="0">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-primary btn-full">Invia Ordine</button>
+                            </form>
+                        </div>
+
+                        <div class="orders-history">
+                            <h2>Cronologia Ordini</h2>
+                            <div id="ordersList">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Page -->
+                <div class="page" id="profile-page">
+                    <div class="profile-container">
+                        <div class="profile-header">
+                            <img src="assets/avatar.svg" alt="Profile Avatar" class="profile-avatar">
+                            <div class="profile-info">
+                                <h2>Marco Rossi</h2>
+                                <p>Trader Professionista</p>
+                                <div class="profile-stats">
+                                    <div class="stat">
+                                        <div class="stat-val">2,450</div>
+                                        <div class="stat-label">Trades</div>
+                                    </div>
+                                    <div class="stat">
+                                        <div class="stat-val">68.5%</div>
+                                        <div class="stat-label">Win Rate</div>
+                                    </div>
+                                    <div class="stat">
+                                        <div class="stat-val">5Y</div>
+                                        <div class="stat-label">Esperienza</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-sections">
+                            <div class="profile-section">
+                                <h3>Account</h3>
+                                <div class="setting-item">
+                                    <div class="setting-label">Email</div>
+                                    <div class="setting-value">marco.rossi@email.com</div>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-label">Membro dal</div>
+                                    <div class="setting-value">15 Gennaio 2022</div>
+                                </div>
+                                <button class="btn-secondary">Modifica Profilo</button>
+                            </div>
+
+                            <div class="profile-section">
+                                <h3>Preferenze</h3>
+                                <div class="setting-item toggle">
+                                    <div class="setting-label">Notifiche Ordini</div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item toggle">
+                                    <div class="setting-label">Avvisi Prezzo</div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="profile-section">
+                                <h3>Sicurezza</h3>
+                                <button class="btn-secondary">Cambia Password</button>
+                                <button class="btn-secondary">Verifica 2FA</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/data.js"></script>
+</body>
+</html>
